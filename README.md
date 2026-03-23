@@ -1,64 +1,64 @@
 # AutoFix-JSP 🚗🔧
 
-**AutoFix-JSP** es una solución integral de software para la gestión de talleres mecánicos, desarrollada con una arquitectura robusta basada en estándares empresariales de Java. El sistema permite administrar desde el flujo de clientes y vehículos hasta el inventario de piezas, citas y facturación.
+**AutoFix-JSP** is a comprehensive software solution for mechanical workshop management, built on a robust architecture following Java enterprise standards. The system manages everything from customer and vehicle workflows to parts inventory, technical appointments, and invoicing.
 
-## 🌟 Características Principales
+## 🌟 Key Features
 
-* **Gestión de Usuarios**: Módulos específicos para Clientes y Mecánicos con Dashboards personalizados.
-* **Control de Citas**: Sistema completo para solicitar, modificar y cancelar citas técnicas.
-* **Inventario y Repuestos**: Gestión de piezas, pedidos a proveedores y devoluciones.
-* **Módulo de Reparaciones**: Seguimiento detallado de los trabajos realizados en cada vehículo.
-* **Facturación**: Generación y consulta de facturas tanto para el taller como para el cliente.
-* **Notificaciones**: Servicio de correo integrado para comunicación con el cliente.
-* **API REST**: Incluye un módulo de servicios externos para interoperabilidad.
+* **User Management**: Specific modules for Clients and Mechanics with personalized Dashboards.
+* **Appointment Control**: A complete system to request, modify, and cancel technical appointments.
+* **Inventory & Spare Parts**: Management of parts, supplier orders, and returns.
+* **Repair Module**: Detailed tracking of all work performed on each vehicle.
+* **Invoicing**: Generation and lookup of invoices for both the workshop and the customer.
+* **Notifications**: Integrated mail service for automated client communication.
+* **REST API**: Includes an external services module for system interoperability.
 
-## 🛠️ Stack Tecnológico
+## 🛠️ Technology Stack
 
-* **Framework Web**: [Struts 2](https://struts.apache.org/) (Arquitectura MVC).
-* **Persistencia (ORM)**: [Hibernate 4](https://hibernate.org/) para el mapeo objeto-relacional.
-* **Servicios**: JAX-RS (Servicio REST) para funcionalidades desacopladas.
-* **Base de Datos**: MySQL 8.0+.
-* **Frontend**: JSP, Bootstrap 3, CSS3 y JavaScript.
-* **Servidor**: Apache Tomcat 9.0+.
+* **Web Framework**: [Struts 2](https://struts.apache.org/) (MVC Architecture).
+* **Persistence (ORM)**: [Hibernate 4](https://hibernate.org/) for Object-Relational Mapping.
+* **Services**: JAX-RS (REST Service) for decoupled functionalities.
+* **Database**: MySQL 8.0+.
+* **Frontend**: JSP, Bootstrap 3, CSS3, and JavaScript.
+* **Server**: Apache Tomcat 9.0+.
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
-El repositorio se divide en tres componentes principales:
+The repository is divided into three main components:
 
-* **`Trabajo_it/`**: El núcleo de la aplicación web.
-    * `src/java/controlador/`: Acciones de Struts 2 que manejan la lógica de negocio.
-    * `src/java/DAO/`: Objetos de Acceso a Datos para comunicación con la DB.
-    * `src/java/modelo/`: Clases de entidad y archivos de mapeo Hibernate (`.hbm.xml`).
-    * `web/vistas/`: Páginas JSP organizadas por módulos (Cita, Cliente, Mecánico, etc.).
-* **`ServicioRest/`**: Módulo independiente que expone servicios web RESTful.
-* **`Base de datos/`**: Contiene el script `taller_mecanico.sql` para la inicialización del esquema.
+* **`Trabajo_it/`**: The core web application.
+    * `src/java/controlador/`: Struts 2 Actions handling the business logic.
+    * `src/java/DAO/`: Data Access Objects for database communication.
+    * `src/java/modelo/`: Entity classes and Hibernate mapping files (`.hbm.xml`).
+    * `web/vistas/`: JSP pages organized by modules (Appointments, Clients, Mechanics, etc.).
+* **`ServicioRest/`**: Independent module exposing RESTful web services.
+* **`Base de datos/`**: Contains the `taller_mecanico.sql` script for schema initialization.
 
-## ⚙️ Instalación y Configuración
+## ⚙️ Installation & Setup
 
-### 1. Requisitos Previos
-* JDK 8 o superior.
+### 1. Prerequisites
+* JDK 8 or higher.
 * Apache Tomcat 9.0+.
 * MySQL Server.
-* IDE con soporte para proyectos Ant (NetBeans recomendado por los archivos `.nbproject`).
+* IDE with Ant project support (NetBeans is recommended due to `.nbproject` files).
 
-### 2. Configuración de la Base de Datos
-1.  Crea una base de datos en MySQL llamada `taller_mecanico`.
-2.  Importa el script ubicado en `/Base de datos/taller_mecanico.sql`.
-3.  Configura las credenciales de conexión en el archivo:
+### 2. Database Configuration
+1.  Create a MySQL database named `taller_mecanico`.
+2.  Import the script located at `/Base de datos/taller_mecanico.sql`.
+3.  Update your connection credentials in the following file:
     `Trabajo_it/src/java/hibernate.cfg.xml`
 
-### 3. Despliegue
-1.  Clona el repositorio:
+### 3. Deployment
+1.  Clone the repository:
     ```bash
     git clone [https://github.com/eLeCe2611/AutoFix-JSP.git](https://github.com/eLeCe2611/AutoFix-JSP.git)
     ```
-2.  Abre el proyecto `Trabajo_it` en tu IDE.
-3.  Resuelve las dependencias utilizando las librerías incluidas en la carpeta `lib/` y `libs/`.
-4.  Limpia, construye y despliega en Tomcat.
-5.  Accede a `http://localhost:8080/Trabajo_it`.
+2.  Open the `Trabajo_it` project in your IDE.
+3.  Resolve dependencies using the libraries included in the `lib/` and `libs/` folders.
+4.  Clean, build, and deploy to your Tomcat server.
+5.  Access the app at `http://localhost:8080/Trabajo_it`.
 
-## 📝 Autor
+## 📝 Author
 * **Luis Carmona** - [eLeCe2611](https://github.com/eLeCe2611)
 
 ---
-*Este proyecto fue desarrollado con fines académicos para demostrar el dominio de frameworks Java empresariales y patrones de diseño de software.*
+*This project was developed for academic purposes to demonstrate mastery of enterprise Java frameworks and software design patterns.*
