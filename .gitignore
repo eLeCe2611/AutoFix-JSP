@@ -1,0 +1,33 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+.rar
+
+mysql-connector-java-8.0.31.jar
+mysql-connector-java-5.1.23-bim.jar
+mysql-connector-java-5.1.12-bin.jar
+
+hs_err_pid
+
+/Trabajo_it/nbproject/private/
+/Trabajo_it/build/
+/Trabajo_it/dist/
+
+/ServicioRest/nbproject/private/
+/ServicioRest/dist/
+/ServicioRest/build/

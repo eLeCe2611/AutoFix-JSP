@@ -1,0 +1,288 @@
+<!DOCTYPE struts PUBLIC
+"-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+"http://struts.apache.org/dtds/struts-2.0.dtd">
+
+<struts>
+    <!-- Configuration for the default package. -->
+    <package name="default" extends="struts-default">
+        
+        
+        <action name = "iniciarSesionForm">
+            <result>/vistas/iniciarSesionForm.jsp</result>
+        </action>
+        <action name = "iniciarSesion" class = "controlador.IniciarSesionAction">
+            <result name="mecanico">/vistas/mecanico/mecanico.jsp</result>
+            <result name="cliente">/vistas/cliente/cliente.jsp</result>
+            <result name="error">/vistas/bienvenida.jsp</result>
+        </action>
+
+        <action name = "actualizarCliente" class = "controlador.ActualizarClienteAction">
+            <result name = "success">/vistas/cliente/cliente.jsp</result>
+            <result name = "input">/vistas/cliente/actualizarCliente.jsp</result>
+        </action>
+        
+        
+        <action name = "cliente">
+            <result>/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name= "registrarseForm">
+            <result>/vistas/registrarseForm.jsp</result>
+        </action>
+        
+        <action name="volverInicio">
+            <result>/vistas/bienvenida.jsp</result>
+        </action> 
+        
+        <action name="elegirRegistro"  class = "controlador.IniciarSesionAction" method="elegirRegistro">
+            <result name="altaMecanico">/vistas/mecanico/altaMecanico.jsp</result>
+            <result name="altaCliente">/vistas/cliente/altaCliente.jsp</result>
+            <result name="error">/registrarseForm.jsp</result>
+        </action>
+        
+        <action name = "registroCliente" class = "controlador.RegistroClienteAction">
+            <result name = "success">/vistas/iniciarSesionForm.jsp</result>
+            <result name = "input">/vistas/cliente/altaCliente.jsp</result>
+        </action>
+        
+        <action name = "bajaCliente" class = "controlador.BajaClienteAction">
+            <result name="success">/vistas/bienvenida.jsp</result>
+        </action>
+        
+        <action name = "irAltaVehiculo">
+            <result>/vistas/vehiculo/altaVehiculo.jsp</result>
+        </action>
+        
+        <action name = "irBajaCliente">
+            <result>/vistas/cliente/bajaCliente.jsp</result>
+        </action>
+        
+        <action name = "altaVehiculo" class="controlador.AltaVehiculoAction">
+            <result name="input">/vistas/vehiculo/altaVehiculo.jsp</result>
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name = "irBajaVehiculo">
+            <result>/vistas/vehiculo/bajaVehiculo.jsp</result>
+        </action>
+                
+        <action name = "bajaVehiculo" class="controlador.BajaVehiculoAction">
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name = "irActualizarCliente" class = "controlador.IrActualizarClienteAction">
+            <result name = "success">/vistas/cliente/actualizarCliente.jsp</result>
+        </action>
+        
+        <action name = "irActualizarVehiculo">
+            <result>/vistas/vehiculo/actualizarVehiculo.jsp</result>
+        </action>  
+             
+        <action name = "irActualizarVehiculoSeleccionado" class="controlador.IrActualizarVehiculoSeleccionadoAction">
+            <result name="error">/vistas/vehiculo/actualizarVehiculo.jsp</result>
+            <result name="success">/vistas/vehiculo/actualizarVehiculoSeleccionado.jsp</result>
+            
+        </action> 
+        
+
+        <action name = "irBajaMecanico">
+            <result>/vistas/mecanico/bajaMecanico.jsp</result>
+        </action>
+        
+        <action name = "bajaMecanico" class = "controlador.BajaMecanicoAction">
+            <result name="success">/vistas/bienvenida.jsp</result>
+        </action>
+        
+        <action name = "irConsultarCliente">
+            <result>/vistas/cliente/consultarCliente.jsp</result>
+        </action>
+        
+        <action name = "consultarCliente" class="controlador.ConsultarClienteAction">
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name = "consultarVehiculos" class="controlador.ConsultarVehiculosAction">
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name = "irConsultarVehiculos" class="controlador.IrConsultarVehiculosAction">
+            <result name="success">/vistas/vehiculo/consultarVehiculos.jsp</result>
+        </action>
+        
+        <action name = "consultarVehiculos" class="controlador.ConsultarVehiculosAction">
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+
+        <action name = "cambiarVehiculo" class="controlador.CambiarVehiculoAction">
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>     
+        
+        <action name = "registroMecanico" class="controlador.RegistroMecanicoAction" >
+            <result name = "success">/vistas/iniciarSesionForm.jsp</result>
+            <result name = "input">/vistas/mecanico/altaMecanico.jsp</result>
+        </action>
+
+
+        <action name = "irSolicitarCita" class = "controlador.IrSolicitarCitaAction">
+            <result name ="success">/vistas/cita/solicitarCita.jsp</result>
+        </action>
+        
+        <action name = "solicitarCita" class = "controlador.SolicitarCitaAction">
+            <result name ="input">/vistas/cita/solicitarCita.jsp</result>
+            <result name ="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name = "irCancelarCita" class = "controlador.IrCancelarCitaAction">
+            <result name="success">/vistas/cita/cancelarCita.jsp</result>
+        </action>
+        
+        <action name = "cancelarCita" class = "controlador.CancelarCitaAction">
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        <action name = "irMostrarCitas" class = "controlador.IrMostrarCitasAction">
+            <result name="success">/vistas/cita/mostrarCita.jsp</result>
+        </action>
+        
+        <action name = "irActualizarMecanico" class = "controlador.IrActualizarMecanicoAction">
+            <result name = "success">/vistas/mecanico/actualizarMecanico.jsp</result>
+        </action>
+        
+        <action name = "actualizarMecanico" class = "controlador.ActualizarMecanicoAction">
+            <result name = "success">/vistas/mecanico/mecanico.jsp</result>
+            <result name = "input">/vistas/mecanico/actualizarMecanico.jsp</result>
+        </action>
+        
+        <action name = "irConsultarMecanico">
+            <result>/vistas/mecanico/consultarMecanico.jsp</result>
+
+        </action>
+
+        <action name = "nuevoProveedor">
+            <result>/vistas/proveedor/nuevoProveedor.jsp</result>
+        </action>
+        
+        <action name = "registroProveedor" class="controlador.RegistroProveedorAction">
+            <result name = "input">/vistas/proveedor/nuevoProveedor.jsp</result>
+            <result name = "success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+        <action name = "irBorrarProveedor" class="controlador.IrBorrarProveedor">
+            <result name = "success">/vistas/proveedor/bajaProveedor.jsp</result>
+        </action>
+        
+        <action name = "borrarProveedor" class = "controlador.BorrarProveedorAction">
+            <result name = "success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+        <action name = "irSolicitarPieza" class = "controlador.IrSolicitarPiezaAction">
+            <result name ="success">/vistas/piezas/solicitarPieza.jsp</result>
+        </action>
+        
+        <action name = "solicitarPieza" class = "controlador.SolicitarPiezaAction">
+            <result name ="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+        
+        <action name = "irDevolverPieza">
+            <result>/vistas/piezas/devolverPieza.jsp</result>
+        </action>
+                
+        <action name = "devolverPieza" class="controlador.DevolverPiezaAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+        
+        <action name = "irModificarPieza">
+            <result>/vistas/piezas/modificarPieza.jsp</result>
+        </action>  
+             
+        <action name = "irModificarPiezaSeleccionada" class="controlador.IrModificarPiezaSeleccionadaAction">
+            <result name="success">/vistas/piezas/modificarPiezaSeleccionada.jsp</result>
+            <result name="error">/vistas/piezas/modificarPieza.jsp</result>
+        </action>
+        
+         <action name = "modificarPieza" class="controlador.ModificarPiezaAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action> 
+        
+        <action name = "irConsultarPiezas" class="controlador.IrConsultarPiezasAction">
+            <result name="success">/vistas/piezas/consultarPiezas.jsp</result>
+        </action>
+        
+        <action name = "consultarPiezas" class="controlador.ConsultarPiezasAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+
+        <action name="volverInicioCliente">
+            <result>/vistas/cliente/cliente.jsp</result>
+        </action>
+        <action name="volverInicioMecanico">
+            <result>/vistas/cliente/mecanico.jsp</result>
+        </action>
+        
+        <action name ="logout" class="controlador.LogoutAction">
+            <result name="success">/vistas/bienvenida.jsp</result> 
+        </action>
+        
+        <action name = "irMostrarProveedores" class="controlador.IrMostrarProveedoresAction">
+            <result name="success">/vistas/proveedor/mostrarProveedores.jsp</result>
+        </action>
+        
+        <action name = "mostrarProveedores" class="controlador.MostrarProveedoresAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+
+        <action name = "consultarFacturasCliente" class="controlador.ConsultarFacturasClienteAction">
+            <result name = "success">/vistas/cliente/mostrarFacturas.jsp</result>
+        </action>       
+        
+        <action name = "modificarFechaCita" class="controlador.ModificarFechaCitaAction">
+            <result>/vistas/cita/cambiarFechaCitaSeleccionada.jsp</result>
+        </action>
+
+        <action name = "guardarNuevaFechaCita" class="controlador.GuardarNuevaFechaCitaAction">
+            <result name="input">/vistas/cita/cambiarFechaCitaSeleccionada.jsp</result>
+            <result name="success">/vistas/cliente/cliente.jsp</result>
+        </action>
+        
+        
+
+        
+
+        <action name = "irAltaReparacion" class="controlador.IrAltaReparaciónAction">
+            <result name="success">/vistas/reparacion/nuevaReparacion.jsp</result>
+        </action>
+        
+        <action name = "nuevaReparacion" class="controlador.NuevaReparacionAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+
+        
+        <action name = "irConsultarFacturasMecanico" class="controlador.IrConsultarFacturasAction">
+            <result name="success">/vistas/mecanico/consultarFacturas.jsp</result>
+        </action>
+        
+        <action name = "consultarFacturasMecanico" class="controlador.ConsultarFacturasAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+        <action name = "irModificarFactura" class="controlador.IrModificarFacturaAction">
+            <result name="success">/vistas/mecanico/modificarFactura.jsp</result>
+        </action>
+        
+        <action name = "modificarFactura" class="controlador.ModificarFacturaAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+
+        <action name = "irVerReparaciones" class="controlador.VerReparacionesAction">
+            <result name="success">/vistas/reparacion/verReparaciones.jsp</result>
+        </action>
+        
+        <action name = "eliminarReparacion" class="controlador.EliminarReparacionAction">
+            <result name="success">/vistas/mecanico/mecanico.jsp</result>
+        </action>
+        
+    </package>
+</struts>
