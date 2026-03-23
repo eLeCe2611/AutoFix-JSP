@@ -1,46 +1,64 @@
 # AutoFix-JSP 🚗🔧
 
-**AutoFix-JSP** is a dynamic web application designed for comprehensive mechanical workshop management. This system streamlines daily operations, from customer and vehicle registration to detailed repair tracking and service history.
+**AutoFix-JSP** es una solución integral de software para la gestión de talleres mecánicos, desarrollada con una arquitectura robusta basada en estándares empresariales de Java. El sistema permite administrar desde el flujo de clientes y vehículos hasta el inventario de piezas, citas y facturación.
 
-## 🌟 Key Features
+## 🌟 Características Principales
 
-* **Customer Management**: Full CRUD operations for client profiles and contact information.
-* **Vehicle Registry**: Database for managing vehicles linked to specific owners (Make, Model, License Plate, etc.).
-* **Service Orders**: Create, assign, and track the status of repair jobs (Pending, In Progress, Completed).
-* **Mechanic & Admin Dashboard**: Intuitive interface for workshop staff to manage their daily tasks.
-* **Secure Authentication**: Login system to protect sensitive data and administrative functions.
+* **Gestión de Usuarios**: Módulos específicos para Clientes y Mecánicos con Dashboards personalizados.
+* **Control de Citas**: Sistema completo para solicitar, modificar y cancelar citas técnicas.
+* **Inventario y Repuestos**: Gestión de piezas, pedidos a proveedores y devoluciones.
+* **Módulo de Reparaciones**: Seguimiento detallado de los trabajos realizados en cada vehículo.
+* **Facturación**: Generación y consulta de facturas tanto para el taller como para el cliente.
+* **Notificaciones**: Servicio de correo integrado para comunicación con el cliente.
+* **API REST**: Incluye un módulo de servicios externos para interoperabilidad.
 
-## 🛠️ Technology Stack
+## 🛠️ Stack Tecnológico
 
-* **Backend**: Java EE (JSP & Servlets).
-* **Architecture**: Model-View-Controller (MVC) pattern.
-* **Database**: MySQL (connected via JDBC).
-* **Server**: Apache Tomcat 9.0+.
-* **Frontend**: HTML5, CSS3, JavaScript, and Bootstrap for a responsive UI.
+* **Framework Web**: [Struts 2](https://struts.apache.org/) (Arquitectura MVC).
+* **Persistencia (ORM)**: [Hibernate 4](https://hibernate.org/) para el mapeo objeto-relacional.
+* **Servicios**: JAX-RS (Servicio REST) para funcionalidades desacopladas.
+* **Base de Datos**: MySQL 8.0+.
+* **Frontend**: JSP, Bootstrap 3, CSS3 y JavaScript.
+* **Servidor**: Apache Tomcat 9.0+.
 
-## 📁 Project Structure
+## 📁 Estructura del Proyecto
 
-* `src/main/java`: Contains Business Logic (Models), Controllers (Servlets), and Data Access Objects (DAOs).
-* `src/main/webapp`: Contains JSP views, CSS stylesheets, images, and JS scripts.
-* `sql/`: (Optional) Includes the database schema migration scripts.
+El repositorio se divide en tres componentes principales:
 
-## ⚙️ Installation & Setup
+* **`Trabajo_it/`**: El núcleo de la aplicación web.
+    * `src/java/controlador/`: Acciones de Struts 2 que manejan la lógica de negocio.
+    * `src/java/DAO/`: Objetos de Acceso a Datos para comunicación con la DB.
+    * `src/java/modelo/`: Clases de entidad y archivos de mapeo Hibernate (`.hbm.xml`).
+    * `web/vistas/`: Páginas JSP organizadas por módulos (Cita, Cliente, Mecánico, etc.).
+* **`ServicioRest/`**: Módulo independiente que expone servicios web RESTful.
+* **`Base de datos/`**: Contiene el script `taller_mecanico.sql` para la inicialización del esquema.
 
-1.  **Clone the repository**:
+## ⚙️ Instalación y Configuración
+
+### 1. Requisitos Previos
+* JDK 8 o superior.
+* Apache Tomcat 9.0+.
+* MySQL Server.
+* IDE con soporte para proyectos Ant (NetBeans recomendado por los archivos `.nbproject`).
+
+### 2. Configuración de la Base de Datos
+1.  Crea una base de datos en MySQL llamada `taller_mecanico`.
+2.  Importa el script ubicado en `/Base de datos/taller_mecanico.sql`.
+3.  Configura las credenciales de conexión en el archivo:
+    `Trabajo_it/src/java/hibernate.cfg.xml`
+
+### 3. Despliegue
+1.  Clona el repositorio:
     ```bash
     git clone [https://github.com/eLeCe2611/AutoFix-JSP.git](https://github.com/eLeCe2611/AutoFix-JSP.git)
     ```
-2.  **Database Configuration**:
-    * Create a MySQL database named `autofix_db`.
-    * Import the provided SQL script to generate the necessary tables.
-    * Update your database credentials (user/password) in the connection class (e.g., `Conexion.java` or `DBUtil.java`).
-3.  **Deployment**:
-    * Open the project in an IDE (Eclipse, IntelliJ IDEA, or NetBeans).
-    * Configure your Apache Tomcat server.
-    * Run the project and access it at `http://localhost:8080/AutoFix-JSP`.
+2.  Abre el proyecto `Trabajo_it` en tu IDE.
+3.  Resuelve las dependencias utilizando las librerías incluidas en la carpeta `lib/` y `libs/`.
+4.  Limpia, construye y despliega en Tomcat.
+5.  Accede a `http://localhost:8080/Trabajo_it`.
 
-## 📝 Author
+## 📝 Autor
 * **Luis Carmona** - [eLeCe2611](https://github.com/eLeCe2611)
 
 ---
-*This project was developed for academic purposes to demonstrate proficiency in Java Web development and software design patterns.*
+*Este proyecto fue desarrollado con fines académicos para demostrar el dominio de frameworks Java empresariales y patrones de diseño de software.*
